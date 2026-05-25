@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio — Duda Andrade | Designer de Interiores</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F7F3EE;
+  --warm-white: #FDFAF7;
+  --charcoal: #2C2C2A;
+  --taupe: #A89880;
+  --gold: #C4A882;
+  --light-taupe: #E8DDD2;
+  --text-muted: #8A7F74;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--warm-white);
+  font-family: 'Jost', sans-serif;
+  color: var(--charcoal);
+  font-weight: 300;
+}
+
+/* ── CAPA ── */
+.cover {
+  min-height: 100vh;
+  background: var(--charcoal);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 60px 40px;
+  text-align: center;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 20% 80%, rgba(196,168,130,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 40% at 80% 20%, rgba(168,152,128,0.1) 0%, transparent 50%);
+}
+.cover-line {
+  width: 1px;
+  height: 80px;
+  background: var(--gold);
+  margin: 0 auto 40px;
+  opacity: 0.7;
+  animation: growLine 1.2s ease forwards;
+}
+@keyframes growLine {
+  from { height: 0; opacity: 0; }
+  to { height: 80px; opacity: 0.7; }
+}
+.cover-label {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 6px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s ease forwards;
+}
+.cover-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s ease forwards;
+}
+.cover-name em { font-style: italic; color: var(--gold); }
+.cover-subtitle {
+  font-size: 12px;
+  font-weight: 200;
+  letter-spacing: 8px;
+  color: var(--taupe);
+  text-transform: uppercase;
+  margin-top: 20px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s ease forwards;
+}
+.cover-divider {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin: 40px auto;
+  opacity: 0;
+  animation: fadeUp 0.8s 1s ease forwards;
+}
+.cover-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--taupe);
+  max-width: 360px;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.1s ease forwards;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SEÇÃO SOBRE ── */
+.about {
+  padding: 100px 60px;
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-photo {
+  aspect-ratio: 3/4;
+  background: var(--light-taupe);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.about-photo-border {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(196,168,130,0.3);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.section-label {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.about-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  color: var(--charcoal);
+}
+.about-title em { font-style: italic; color: var(--taupe); }
+.about-text {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.about-text strong { color: var(--charcoal); font-weight: 400; }
+
+/* ── PROJETOS ── */
+.projects-section {
+  background: var(--cream);
+  padding: 100px 40px;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 300;
+  color: var(--charcoal);
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.projects-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+}
+.project-card {
+  background: var(--warm-white);
+  border-radius: 2px;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(44,44,42,0.12);
+}
+.project-img {
+  aspect-ratio: 4/3;
+  background: var(--light-taupe);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.project-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.project-card:hover .project-img img {
+  transform: scale(1.05);
+}
+.project-img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(44,44,42,0.4));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+.project-card:hover .project-img::before { opacity: 1; }
+.project-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--gold);
+  color: white;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 1px;
+  z-index: 3;
+}
+.video-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(44,44,42,0.7);
+  color: var(--cream);
+  font-size: 28px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  border: 1px solid var(--gold);
+}
+.project-info {
+  padding: 28px 28px 32px;
+}
+.project-type {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.project-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--charcoal);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+.project-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+.project-desc {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-muted);
+  border-top: 1px solid var(--light-taupe);
+  padding-top: 16px;
+}
+.project-link {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 2px;
+  transition: color 0.3s ease;
+}
+.project-link:hover { color: var(--charcoal); border-color: var(--charcoal); }
+
+/* ── ANTES E DEPOIS ── */
+.before-after-section {
+  padding: 100px 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.before-after-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 50px;
+}
+.ba-panel {
+  aspect-ratio: 4/3;
+  background: var(--light-taupe);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.ba-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ba-panel.after { background: #D9CFC5; }
+.ba-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--charcoal);
+  color: var(--cream);
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  z-index: 2;
+}
+.ba-panel.after .ba-label { background: var(--gold); }
+
+/* ── SERVIÇOS ── */
+.services {
+  background: var(--charcoal);
+  padding: 100px 60px;
+  text-align: center;
+}
+.services-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 60px;
+}
+.services-title em { font-style: italic; color: var(--gold); }
+.services-grid {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+.service-item {
+  padding: 40px 24px;
+  border: 1px solid rgba(196,168,130,0.2);
+  border-radius: 2px;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.service-item:hover {
+  border-color: var(--gold);
+  background: rgba(196,168,130,0.05);
+}
+.service-icon { font-size: 28px; margin-bottom: 20px; }
+.service-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+.service-desc {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--taupe);
+}
+
+/* ── DEPOIMENTOS ── */
+.testimonials {
+  padding: 100px 60px;
+  background: var(--cream);
+}
+.testimonials-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.testimonial {
+  padding: 50px;
+  background: var(--warm-white);
+  border-left: 3px solid var(--gold);
+  margin-bottom: 30px;
+  border-radius: 0 2px 2px 0;
+}
+.testimonial-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--charcoal);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.testimonial-author {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ── CONTATO ── */
+.contact {
+  background: var(--charcoal);
+  padding: 120px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 100%, rgba(196,168,130,0.12) 0%, transparent 60%);
+}
+.contact-label {
+  font-size: 10px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+.contact-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.contact-title em { font-style: italic; color: var(--gold); }
+.contact-sub {
+  font-size: 13px;
+  color: var(--taupe);
+  margin-bottom: 60px;
+  letter-spacing: 1px;
+}
+.contact-info {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+.contact-item { text-align: center; }
+.contact-item-label {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.contact-item-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--cream);
+}
+.contact-item-value a {
+  color: var(--cream);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.contact-item-value a:hover { color: var(--gold); }
+
+.contact-cta {
+  margin-top: 60px;
+  display: inline-block;
+  padding: 16px 48px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 1px;
+  transition: background 0.3s ease, color 0.3s ease, border-style 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+.contact-cta:hover {
+  background: var(--gold);
+  color: var(--charcoal);
+  border-style: dashed;
+}
+.contact-cta::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  border-bottom: 1px dashed var(--gold);
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+.contact-cta:hover::after {
+  opacity: 1;
+  border-bottom-color: var(--charcoal);
+}
+
+/* ── RODAPÉ ── */
+footer {
+  background: #1E1E1C;
+  padding: 30px 40px;
+  text-align: center;
+}
+footer p {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #5A5A58;
+  text-transform: uppercase;
+}
+
+/* ── RESPONSIVO ── */
+@media (max-width: 700px) {
+  .about { grid-template-columns: 1fr; padding: 60px 30px; gap: 40px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .contact-info { gap: 30px; }
+  .before-after-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .services { padding: 60px 30px; }
+  .testimonials { padding: 60px 30px; }
+  .testimonial { padding: 30px; }
+  .contact { padding: 80px 30px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── CAPA ── -->
+<section class="cover">
+  <div class="cover-line"></div>
+  <div class="cover-label">Portfólio Profissional</div>
+  <h1 class="cover-name">Duda <em>Andrade</em></h1>
+  <div class="cover-subtitle">Designer de Interiores</div>
+  <div class="cover-divider"></div>
+  <p class="cover-tagline">"Espaços que contam histórias. Ambientes que transformam vidas."</p>
+</section>
+
+<!-- ── SOBRE ── -->
+<section class="about">
+  <div class="about-photo">
+    <img src="https://i.postimg.cc/SRG7WN1j/18E0D067-4D39-4AE8-BA30-38826B99D2B7.png" alt="Foto de Duda Andrade">
+    <div class="about-photo-border"></div>
+  </div>
+  <div>
+    <div class="section-label">Quem sou eu</div>
+    <h2 class="about-title">Design que <em>transforma</em> espaços e pessoas</h2>
+    <p class="about-text">Olá! Sou <strong>Duda Andrade</strong>, designer de interiores com anos de experiência criando ambientes funcionais, harmoniosos e cheios de personalidade. Trabalhei em projetos residenciais no Rio de Janeiro e em São Paulo, sempre com foco em entender o estilo de vida de cada cliente para criar espaços únicos e autênticos.</p>
+    <p class="about-text">Minha especialidade é transformar espaços simples em ambientes sofisticados, dentro do orçamento e prazo combinados. Cada projeto é uma nova história para contar.</p>
+  </div>
+</section>
+
+<!-- ── PROJETOS ── -->
+<section class="projects-section">
+  <div class="section-header">
+    <div class="section-label">Meus trabalhos</div>
+    <h2 class="section-title">Projetos <em>realizados</em></h2>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-img">
+        <img src="https://i.postimg.cc/Pxsm98B5/Whats-App-Image-2026-05-14-at-18-53-50-(2).jpg" alt="Sala Recreio dos Bandeirantes">
+        <span class="project-badge">RESIDENCIAL</span>
+      </div>
+      <div class="project-info">
+        <div class="project-type">Sala</div>
+        <h3 class="project-name">Casa de Condomínio</h3>
+        <div class="project-meta">100m² · Recreio dos Bandeirantes, RJ</div>
+        <p class="project-desc">Projeto de sala com iluminação em sanca, painel ripado e decoração elegante. Um ambiente acolhedor e sofisticado para o dia a dia.</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img">
+        <img src="https://i.postimg.cc/tJ9FCGRH/Whats-App-Image-2026-05-14-at-18-39-19-(2).jpg" alt="Lavabo Barra da Tijuca">
+        <span class="project-badge">RESIDENCIAL</span>
+      </div>
+      <div class="project-info">
+        <div class="project-type">Lavabo</div>
+        <h3 class="project-name">Apartamento Moderno</h3>
+        <div class="project-meta">144m² · Barra da Tijuca, RJ</div>
+        <p class="project-desc">Lavabo com bancada em pedra, jardim de inverno embaixo da pia e revestimento texturizado. Um banheiro que surpreende a cada detalhe.</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img">
+        <img src="https://i.postimg.cc/nhXBLkxn/Whats-App-Image-2026-05-14-at-18-29-35-(1).jpg" alt="Sala de Estar Jacarepaguá">
+        <span class="project-badge">RESIDENCIAL</span>
+      </div>
+      <div class="project-info">
+        <div class="project-type">Sala de Estar</div>
+        <h3 class="project-name">Apartamento</h3>
+        <div class="project-meta">120m² · Jacarepaguá, RJ</div>
+        <p class="project-desc">Integração entre sala de jantar e estar, com parede terracota, painel ripado com iluminação e sofá confortável. Ambiente cheio de personalidade.</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img">
+        <img src="https://i.postimg.cc/wvQsr4Xw/Design-sem-nome-(2).jpg" alt="Apartamento Alphaville - Vídeo">
+        <span class="video-badge">▶</span>
+        <span class="project-badge">RESIDENCIAL</span>
+      </div>
+      <div class="project-info">
+        <div class="project-type">Apartamento</div>
+        <h3 class="project-name">Apartamento Alto Padrão</h3>
+        <div class="project-meta">195m² · Alphaville, SP</div>
+        <p class="project-desc">Projeto completo de interiores para apartamento de alto padrão em Alphaville. Confira o tour completo no vídeo.</p>
+        <a href="https://www.instagram.com/reel/DB1MH8uuE52/" target="_blank" class="project-link">VER VÍDEO NO INSTAGRAM →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── ANTES E DEPOIS ── -->
+<section class="before-after-section">
+  <div class="section-header">
+    <div class="section-label">Transformação</div>
+    <h2 class="section-title">Antes &amp; <em>Depois</em></h2>
+  </div>
+  <p style="text-align: center; font-size: 14px; color: var(--text-muted); max-width: 600px; margin: 0 auto 20px; line-height: 1.8;">O antes e depois é a prova mais poderosa do trabalho de um designer. Aqui você vê a diferença que um projeto profissional faz.</p>
+  <div class="before-after-grid">
+    <div class="ba-panel">
+      <img src="https://i.postimg.cc/nL7m4hC8/Whats-App-Image-2026-05-18-at-15-25-01-(1).jpg" alt="Antes">
+      <span class="ba-label">ANTES</span>
+    </div>
+    <div class="ba-panel after">
+      <img src="https://i.postimg.cc/7YWJj220/Whats-App-Image-2026-05-20-at-11-28-32-(1).jpg" alt="Depois">
+      <span class="ba-label">DEPOIS</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVIÇOS ── -->
+<section class="services">
+  <h2 class="services-title">O que <em>ofereço</em></h2>
+  <div class="services-grid">
+    <div class="service-item">
+      <div class="service-icon">🏠</div>
+      <h3 class="service-name">Projeto Residencial</h3>
+      <p class="service-desc">Projeto completo de interiores para apartamentos e casas. Do planejamento à execução, cuidando de cada detalhe.</p>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">💡</div>
+      <h3 class="service-name">Consultoria</h3>
+      <p class="service-desc">Atendimento pontual para orientação em cores, móveis, iluminação e decoração. Ideal para quem quer fazer pequenas mudanças.</p>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">🏢</div>
+      <h3 class="service-name">Espaço Comercial</h3>
+      <p class="service-desc">Design de interiores para escritórios, lojas e restaurantes. Ambiente que reflete a identidade da sua marca.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── DEPOIMENTOS ── -->
+<section class="testimonials">
+  <div class="section-header" style="margin-bottom:50px;">
+    <div class="section-label">O que dizem</div>
+    <h2 class="section-title" style="font-size: 42px;">Clientes <em>felizes</em></h2>
+  </div>
+  <div class="testimonials-inner">
+    <div class="testimonial">
+      <p class="testimonial-text">"A Duda transformou completamente meu apartamento. Ela entendeu exatamente o que eu queria e entregou muito além das minhas expectativas. Super recomendo!"</p>
+      <div class="testimonial-author">— Cliente, Barra da Tijuca</div>
+    </div>
+    <div class="testimonial">
+      <p class="testimonial-text">"Profissional incrível! Muito atenciosa, criativa e dentro do prazo. Entregou a casa dos meus sonhos."</p>
+      <div class="testimonial-author">— Cliente, Recreio dos Bandeirantes</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTATO ── -->
+<section class="contact">
+  <div class="contact-label">Vamos trabalhar juntos</div>
+  <h2 class="contact-title">Pronta para <em>transformar</em><br>seu espaço?</h2>
+  <p class="contact-sub">Entre em contato e vamos conversar sobre o seu projeto</p>
+  <div class="contact-info">
+    <div class="contact-item">
+      <div class="contact-item-label">Instagram</div>
+      <div class="contact-item-value"><a href="https://www.instagram.com/duda_redecorart/" target="_blank">@duda_redecorart</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-item-label">E-mail</div>
+      <div class="contact-item-value"><a href="mailto:eduarlinda@yahoo.com">eduarlinda@yahoo.com</a></div>
+    </div>
+  </div>
+  <a href="https://www.instagram.com/reel/CW7ChgnDBpk/" target="_blank" class="contact-cta">FALE COMIGO NO INSTAGRAM</a>
+</section>
+
+<!-- ── RODAPÉ ── -->
+<footer>
+  <p>© 2026 · DUDA ANDRADE · DESIGNER DE INTERIORES · TODOS OS DIREITOS RESERVADOS.</p>
+</footer>
+
+</body>
+</html>
